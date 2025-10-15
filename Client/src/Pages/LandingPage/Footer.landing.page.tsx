@@ -1,21 +1,20 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from "react";
+import { Facebook, Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
+import { Button } from "@/Components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const Footer: React.FC = () => {
-  const currentYear = 2025;
   const navigate = useNavigate();
-
   return (
-    <footer className="bg-black text-gray-300 py-8 px-4 md:px-8">
-      <div className="mx-auto">
-        {/* Main footer content */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-6">
-          <div className="text-center md:text-left mb-4 md:mb-0">
-            <p className="text-sm md:text-base">
-              This was built with ❤️ by Arjun Verma
-            </p>
-          </div>
-          
+    <footer id="endpage" className="bg-black text-white px-4 sm:px-6 md:px-8 lg:px-12 py-8 md:py-12">
+      <div className="flex flex-col lg:flex-row justify-between gap-8 md:gap-12">
+        {/* Left Section */}
+        <div className="lg:flex-1">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug">
+            AgroSmart, <br />
+            for precision <br />
+            farm technology
+          </h2>
           <div className="flex space-x-6">
             <button
               onClick={()=>window.location.href = "https://linkedin.com/in/vermarjun"}
@@ -37,35 +36,58 @@ const Footer: React.FC = () => {
             </button>
           </div>
         </div>
+        
+        {/* Right Section */}
+        <div className="lg:flex-1 flex flex-col lg:items-end">
+          <h3 className="font-semibold mb-4 text-base md:text-lg">Head Office</h3>
+          <p className="text-sm text-gray-300 leading-relaxed text-start lg:text-end">
+            Chhatisgarh, Koni, Bilaspur <br />
+            Guru Ghasidas Vishwavidyalaya 
+          </p>
 
-        {/* Copyright section */}
-        <div className="border-t border-gray-800 pt-6">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-xs text-gray-500 mb-2 md:mb-0">
-              © {currentYear} Arjun Verma. All rights reserved.
-            </p>
-            <div className="flex space-x-4">
-              <a
-                href="https://linkedin.com/in/vermarjun"
-                className="text-gray-500 hover:text-gray-300 transition-colors duration-200 text-xs"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/vermarjun"
-                className="text-gray-500 hover:text-gray-300 transition-colors duration-200 text-xs"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://x.com/Arjunv3rm4"
-                className="text-gray-500 hover:text-gray-300 transition-colors duration-200 text-xs"
-              >
-                Twitter
-              </a>
-            </div>
+          <div className="flex space-x-3 md:space-x-4 mt-4 flex-wrap">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-gray-400 h-8 w-8 md:h-10 md:w-10"
+            >
+              <Facebook size={18} className="md:size-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-gray-400 h-8 w-8 md:h-10 md:w-10"
+            >
+              <Instagram size={18} className="md:size-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-gray-400 h-8 w-8 md:h-10 md:w-10"
+            >
+              <Twitter size={18} className="md:size-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-gray-400 h-8 w-8 md:h-10 md:w-10"
+            >
+              <Linkedin size={18} className="md:size-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-gray-400 h-8 w-8 md:h-10 md:w-10"
+            >
+              <Youtube size={18} className="md:size-5" />
+            </Button>
           </div>
         </div>
+      </div>
+
+      {/* Bottom Section */}
+      <div className="border-t border-gray-800 mt-8 md:mt-12 pt-6 text-xs sm:text-sm text-gray-400 text-center lg:text-start">
+        © 2025 AgroSmart. All rights reserved.
       </div>
     </footer>
   );

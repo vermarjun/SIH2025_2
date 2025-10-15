@@ -1,16 +1,15 @@
-// src/pages/TermsAndConditions.tsx
 import React from "react";
 
 const TermsAndConditions: React.FC = () => {
   return (
-    <div className="min-h-screen bg-black text-gray-200 flex flex-col items-center px-6 py-12">
+    <div className="min-h-screen bg-white text-black flex flex-col items-center px-6 py-12">
       <div className="max-w-3xl w-full">
         <h1 className="text-3xl font-bold mb-6 text-center">
           Terms & Conditions
         </h1>
 
         <p className="mb-4">
-          Welcome to Stitcher. By accessing or using our services, you agree
+          Welcome to Agrosmart. By accessing or using our services, you agree
           to be bound by the following terms and conditions. Please read them
           carefully.
         </p>

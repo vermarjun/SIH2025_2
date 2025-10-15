@@ -23,7 +23,7 @@ export interface IUser extends Document {
   plan: string;
   resetPasswordToken?: string;
   resetPasswordExpires?: Date;
-  projects?: Types.ObjectId[];
+  routerId?: String;
 }
 
 const UserSchema = new Schema<IUser>({
@@ -74,9 +74,9 @@ const UserSchema = new Schema<IUser>({
     enum: ['free', 'pro', 'enterprise'],
     default: 'free'
   },
-  projects: [{
-    type: Schema.Types.ObjectId,
-    ref: 'Project',
+  routerId: [{
+    type: String,
+    required: true
   }],
 },{ timestamps: true });
 

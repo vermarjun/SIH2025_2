@@ -1,20 +1,24 @@
-import { useScroll, useTransform, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { HyperText } from "../magicui/hyper-text";
+import { useRef, useState, useEffect } from "react";
 
-interface TimelineEntry {
+export interface TimelineEntry {
   title: string;
   prompt: string;
-  mediaSrc: string;
+  mediaSrc: string[]; // Changed to expect single image (first item will be used)
+  alt?: string[];
 }
 
-export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
+export interface TimelineProps {
+  data: TimelineEntry[];
+}
+
+export const Timeline = ({ data }: TimelineProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-  const mediaRefs = useRef<HTMLVideoElement[]>([]);
+  const [height, setHeight] = useState<number>(0);
+  const imageRefs = useRef<HTMLImageElement[]>([]);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Use ResizeObserver instead of window resize for efficiency
+  // Use ResizeObserver for efficient height tracking
   useEffect(() => {
     if (!ref.current) return;
 
@@ -28,122 +32,195 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
     return () => resizeObserver.disconnect();
   }, [data]);
 
-  // Intersection observer for lazy-loading + autoplay
+  // Fixed scroll animation for the beam - centered on viewport
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!containerRef.current) return;
+
+      const container = containerRef.current;
+      const containerRect = container.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      // Calculate progress based on container position relative to viewport center
+      const containerTop = containerRect.top;
+      const containerHeight = containerRect.height;
+      const viewportCenter = windowHeight / 2;
+
+      // Progress starts when container top reaches viewport center
+      // Progress completes when container bottom reaches viewport center
+      const startPoint = containerTop - viewportCenter;
+      const endPoint = containerTop + containerHeight - viewportCenter;
+
+      let progress;
+      if (startPoint > 0) {
+        // Container hasn't reached center yet
+        progress = 0;
+      } else if (endPoint < 0) {
+        // Container has completely passed center
+        progress = 1;
+      } else {
+        // Container is crossing the center - calculate progress
+        progress = Math.abs(startPoint) / containerHeight;
+      }
+
+      progress = Math.min(1, Math.max(0, progress));
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    // Initial calculation
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
+  // Lazy loading for images
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const video = entry.target as HTMLVideoElement;
-
-          if (entry.isIntersecting) {
-            // Attach src only when needed
-            if (!video.src) {
-              video.src = video.dataset.src || "";
-            }
-            video.play().catch((e) =>
-              console.log("Autoplay prevented:", e)
-            );
-          } else {
-            video.pause();
-            video.currentTime = 0; // free memory
+          const image = entry.target as HTMLImageElement;
+          if (entry.isIntersecting && !image.src && image.dataset.src) {
+            image.src = image.dataset.src;
+            image.classList.remove("opacity-0");
+            image.classList.add("opacity-100");
           }
         });
       },
-      { threshold: 0.5 }
+      { threshold: 0.1, rootMargin: "50px" }
     );
 
-    mediaRefs.current.forEach((video) => {
-      if (video) observer.observe(video);
+    imageRefs.current.forEach((image) => {
+      if (image) observer.observe(image);
     });
 
     return () => {
-      mediaRefs.current.forEach((video) => {
-        if (video) observer.unobserve(video);
+      imageRefs.current.forEach((image) => {
+        if (image) observer.unobserve(image);
       });
     };
   }, [data]);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start center", "end center"],
-  });
-
-  const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
-  const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
-
   return (
-    <div className="w-full bg-neutral-950 font-sans md:px-10">
-      {/* Heading */}
-      <div className="w-full flex justify-center items-center text-white pt-10 pb-20">
-        <HyperText
-          className="font-bold text-5xl md:text-6xl"
-          startOnView
-          animateOnHover
-        >
-          Examples
-        </HyperText>
+    <div className="w-full font-sans min-h-screen" ref={containerRef}>
+      {/* Heading Section */}
+      <div className="w-full flex justify-center items-center pb-10 md:pb-16">
+        <div className="text-center">
+          <div className="font-bold text-4xl md:text-7xl text-gray-900 mb-4">
+            Smart Features
+          </div>
+          <p className="text-md md:text-xl text-gray-600 max-w-3xl mx-auto px-4">
+            Revolutionizing agriculture with AI-powered solutions for
+            sustainable farming
+          </p>
+        </div>
       </div>
 
       {/* Timeline Container */}
-      <div ref={containerRef} className="w-full relative pb-20">
+      <div className="w-full relative pb-24">
         <div
           ref={ref}
-          className="relative max-w-7xl mx-auto flex flex-col gap-10 md:gap-20"
+          className="relative max-w-7xl mx-auto flex flex-col gap-12 md:gap-24"
         >
           {data.map((item, index) => (
-            <div key={index} className="flex justify-start md:gap-10 relative">
+            <div key={index} className="flex justify-start md:gap-12 relative">
               {/* Timeline Node */}
               <div className="sticky flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-full">
-                <div className="h-10 absolute left-3 md:left-3 w-10 rounded-full bg-black flex items-center justify-center">
-                  <div className="h-4 w-4 rounded-full bg-neutral-800 border border-neutral-700 p-2" />
+                <div className="h-12 absolute left-3 md:left-3 w-12 rounded-full bg-white shadow-md border border-gray-200 flex items-center justify-center">
+                  <div className="h-4 w-4 rounded-full bg-gray-400" />
                 </div>
-                <h3 className="hidden md:block text-xl md:pl-20 md:text-5xl font-bold text-neutral-500">
+                <h3 className="hidden md:block text-xl md:pl-20 md:text-5xl font-bold text-gray-900">
                   {item.title}
                 </h3>
               </div>
 
               {/* Content */}
               <div className="relative pl-20 pr-4 md:pl-4 w-full">
-                <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500">
+                <h3 className="md:hidden block text-3xl mb-6 text-left font-bold text-gray-900">
                   {item.title}
                 </h3>
 
                 {/* Prompt Box */}
-                <div className="mb-6 p-6 bg-neutral-900 border border-neutral-800 rounded-lg shadow-lg">
-                  <p className="text-neutral-200 text-lg">{item.prompt}</p>
+                <div className="mb-8 p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                  <p className="text-gray-700 text-lg leading-relaxed">
+                    {item.prompt}
+                  </p>
                 </div>
 
-                {/* Video Player */}
-                <div className="rounded-xl overflow-hidden border border-neutral-800">
-                  <video
-                    ref={(el) => {
-                      if (el) mediaRefs.current[index] = el;
-                    }}
-                    preload="none"
-                    poster="https://dummyimage.com/400x300/1a1a1a/ffffff&text=Loading..."
-                    data-src={item.mediaSrc} // lazy-load actual video
-                    muted
-                    loop
-                    playsInline
-                    className="w-full h-auto"
-                  />
-                </div>
+                {/* Single Full Width Image Display */}
+                {/* Image Display - Single on mobile, 2x2 grid on md+ */}
+                {item.mediaSrc && item.mediaSrc.length > 0 && (
+                  <div>
+                    {/* Mobile: Single Image */}
+                    <div className="flex md:hidden w-full rounded-xl overflow-hidden bg-gray-100 shadow-lg">
+                      <img
+                        ref={(el) => {
+                          if (el) {
+                            imageRefs.current[index * 4] = el;
+                          }
+                        }}
+                        src={item.mediaSrc[0]}
+                        alt={item.alt?.[0] || `${item.title} feature image`}
+                        className="w-full h-64 object-contain transition-all duration-500 hover:scale-3d"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src =
+                            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23f8fafc'/%3E%3Ctext x='400' y='200' font-family='Arial, sans-serif' font-size='16' fill='%236b7280' text-anchor='middle' dy='.3em'%3EImage not available%3C/text%3E%3C/svg%3E";
+                        }}
+                      />
+                    </div>
+
+                    {/* Desktop: 2x2 Grid */}
+                    <div className="hidden md:grid grid-cols-2 gap-4">
+                      {item.mediaSrc.slice(0, 4).map((src, imgIndex) => (
+                        <div
+                          key={imgIndex}
+                          className="rounded-xl overflow-hidden bg-gray-100 shadow-lg"
+                        >
+                          <img
+                            ref={(el) => {
+                              if (el) {
+                                imageRefs.current[index * 4 + imgIndex] = el;
+                              }
+                            }}
+                            data-src={src}
+                            alt={
+                              item.alt?.[imgIndex] ||
+                              `${item.title} feature image ${imgIndex + 1}`
+                            }
+                            className="w-full h-64 object-center opacity-0 transition-all duration-500 hover:scale-110"
+                            loading="lazy"
+                            onError={(e) => {
+                              const target = e.target as HTMLImageElement;
+                              target.src =
+                                "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23f8fafc'/%3E%3Ctext x='400' y='200' font-family='Arial, sans-serif' font-size='16' fill='%236b7280' text-anchor='middle' dy='.3em'%3EImage not available%3C/text%3E%3C/svg%3E";
+                            }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           ))}
 
-          {/* Tracing Beam */}
+          {/* Animated Timeline Beam - Fixed calculation */}
           {height > 0 && (
             <div
-              style={{ height: height + "px" }}
-              className="absolute md:left-8 left-8 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent via-neutral-700 to-transparent [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)]"
+              style={{ height: `${height}px` }}
+              className="absolute md:left-9 left-9 top-0 overflow-hidden w-[3px] bg-gradient-to-b from-transparent via-gray-200 to-transparent [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)]"
             >
-              <motion.div
+              <div
                 style={{
-                  height: heightTransform,
-                  opacity: opacityTransform,
+                  height: `${scrollProgress * 100}%`,
                 }}
-                className="absolute inset-x-0 top-0 w-[2px] bg-gradient-to-t from-purple-500 via-blue-500 to-transparent rounded-full"
+                className="absolute inset-x-0 top-0 w-[3px] bg-gradient-to-t from-blue-500 via-blue-400 to-blue-300 rounded-full shadow-lg transition-all duration-100"
               />
             </div>
           )}

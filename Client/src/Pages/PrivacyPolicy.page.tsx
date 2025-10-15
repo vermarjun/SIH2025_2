@@ -3,14 +3,14 @@ import React from "react";
 
 const PrivacyPolicy: React.FC = () => {
   return (
-    <div className="min-h-screen bg-black text-gray-200 flex flex-col items-center px-6 py-12">
+    <div className="min-h-screen bg-white text-black flex flex-col items-center px-6 py-12">
       <div className="max-w-3xl w-full">
         <h1 className="text-3xl font-bold mb-6 text-center">
-          Privacy Policy - Stitcher
+          Privacy Policy - Agrosmart
         </h1>
 
         <p className="mb-4">
-          At <span className="font-semibold">Stitcher</span>, your privacy is
+          At <span className="font-semibold">Agrosmart</span>, your privacy is
           important to us. This Privacy Policy explains how we collect, use, and
           protect your information when you use our website or services.
         </p>
@@ -25,7 +25,7 @@ const PrivacyPolicy: React.FC = () => {
 
         <h2 className="text-xl font-semibold mb-2">2. How We Use Your Data</h2>
         <p className="mb-4">
-          Stitcher uses the collected information to improve our services,
+          Agrosmart uses the collected information to improve our services,
           personalize your experience, and communicate updates or promotional
           offers. We do not sell or rent your personal information to third
           parties.
@@ -54,7 +54,7 @@ const PrivacyPolicy: React.FC = () => {
 
         <h2 className="text-xl font-semibold mb-2">6. Changes to This Policy</h2>
         <p className="mb-4">
-          Stitcher may update this Privacy Policy from time to time. We
+          Agrosmart may update this Privacy Policy from time to time. We
           encourage you to review this page periodically to stay informed.
         </p>
 

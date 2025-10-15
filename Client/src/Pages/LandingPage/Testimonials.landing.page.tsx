@@ -2,18 +2,18 @@ import React, { useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const images = [
-  "https://res.cloudinary.com/dloh4tkp5/image/upload/dpr_auto/v1757013261/homepage_adu6yp.png",
-  "https://res.cloudinary.com/dloh4tkp5/image/upload/dpr_auto/v1757013258/AIchat_ew3k83.png",
-  "https://res.cloudinary.com/dloh4tkp5/image/upload/dpr_auto/v1757013264/dashboard_tnfxym.png",
-  "https://res.cloudinary.com/dloh4tkp5/image/upload/dpr_auto/v1757013262/timeline_cfnxyu.png",
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1756994906/202509040734_h1ndhn.mp4", //earth
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1756997181/heartequation_bpcizy.mp4", //heart
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1756997561/pi_dqd5m6.mp4", //pi
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1756997854/doublependulum_mbckjs.mp4", //doublependulum
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1756990356/ezgif-1c22e6dbdda273_frao3j.mp4",
-  "https://res.cloudinary.com/dloh4tkp5/image/upload/q_auto,f_auto,w_600/v1756999225/3d_calculus_ziwjza.mp4",
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1757006283/Lorenz_Attractor_Visualization_-_Simulation_of_Chaos_a.k.a_Butterfly_Effect_-_Visualization_101_1080p_h264_apudib.mp4",
-  "https://res.cloudinary.com/dloh4tkp5/video/upload/q_auto,f_auto,w_600/v1757006850/tree_yoifqz.mp4",
+  "https://res.cloudinary.com/dkzeey5iq/image/upload/v1758484202/WhatsApp_Image_2025-09-22_at_00.30.41_tarcwt.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759616765/WhatsApp_Image_2025-09-27_at_23.54.40_ao7w4d.jpg",
+  "https://res.cloudinary.com/dkzeey5iq/image/upload/v1758484202/WhatsApp_Image_2025-09-22_at_00.30.43_owefui.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759616677/WhatsApp_Image_2025-09-27_at_23.25.20_cettol.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759616222/WhatsApp_Image_2025-09-27_at_23.08.39_sfi5li.jpg",
+  "https://res.cloudinary.com/dkzeey5iq/image/upload/v1758642702/IMG-20250201-WA0047_wlaizu.jpg",
+  "https://res.cloudinary.com/dkzeey5iq/image/upload/v1758642682/IMG-20250201-WA0018_ynr7pd.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759616231/20250928_185730_r8mlp1.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759615748/WhatsApp_Image_2025-09-24_at_08.31.42_trxk5k.jpg",
+  "https://res.cloudinary.com/dkzeey5iq/image/upload/v1758643986/Soil-NPK-Sensor-with-arduino-and-oled-display-display-nitrogen-phosphorus-and-potassium-on-oled-display-copy_aydwxk.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759616939/WhatsApp_Image_2025-09-28_at_00.07.26_jks0th.jpg",
+  "https://res.cloudinary.com/dloh4tkp5/image/upload/v1759616229/20250928_185715_rokos1.jpg",
 ];
 
 const firstRow = images.slice(0, 4);
@@ -24,8 +24,8 @@ const ImageCard = ({ img }: { img: string }) => {
   return (
     <figure
       className={cn(
-        "relative aspect-[16/9] w-40 sm:w-60 md:w-80 lg:w-96 cursor-pointer overflow-hidden rounded-xl border",
-        "border-gray-700 bg-gray-800 hover:bg-gray-700 transition-colors duration-300"
+        "relative aspect-[16/9] w-60 md:w-80 cursor-pointer overflow-hidden rounded-xl border-2",
+        "border-white/80 bg-green-100 hover:bg-white/10 transition-all duration-300 shadow-sm hover:shadow-md hover:border-green-50"
       )}
     >
       <img
@@ -67,8 +67,8 @@ const VideoCard = ({ vid }: { vid: string }) => {
   return (
     <figure
       className={cn(
-        "relative aspect-[16/9] w-40 sm:w-60 md:w-80 lg:w-96 cursor-pointer overflow-hidden rounded-xl border",
-        "border-gray-700 hover:bg-gray-700 transition-colors duration-300"
+        "relative aspect-[16/9] w-40 sm:w-60 md:w-80 lg:w-96 cursor-pointer overflow-hidden rounded-xl border-2",
+        "border-green-100 bg-white hover:bg-green-50 transition-all duration-300 shadow-sm hover:shadow-md hover:border-green-300"
       )}
     >
       <video
@@ -79,7 +79,7 @@ const VideoCard = ({ vid }: { vid: string }) => {
         autoPlay
         playsInline // Added for iOS compatibility
         className="w-full h-full object-cover rounded-xl"
-        poster="https://dummyimage.com/400x300/1a1a1a/ffffff&text=Loading..."
+        poster="https://dummyimage.com/400x300/e5e7eb/4ade80&text=Loading..."
         src={vid}
       />
     </figure>
@@ -104,7 +104,7 @@ function Marquee({
     <div
       {...props}
       className={cn(
-        "group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] gap-16",
+        "group flex overflow-hidden p-2 [--duration:40s] [--gap:0.5rem] gap-4 md:[--gap:1rem] md:gap-8", // Reduced gap from 1rem to 0.5rem and gap-16 to gap-4
         "flex-row",
         className
       )}
@@ -115,7 +115,7 @@ function Marquee({
           <div
             key={i}
             className={cn(
-              "flex shrink-0 justify-around gap-16 flex-row",
+              "flex shrink-0 justify-around gap-4 md:gap-8 flex-row", // Reduced gap from 16 to 4
               "animate-[marquee_var(--duration)_linear_infinite]",
               pauseOnHover && "group-hover:[animation-play-state:paused]",
               reverse && "[animation-direction:reverse]"
@@ -130,15 +130,27 @@ function Marquee({
 
 export function ProductVideos() {
   return (
-    <div className="relative flex h-fit flex-col items-center justify-center overflow-hidden bg-black py-10">
+    <section id="gallery">
+
+    <div className="relative flex h-fit flex-col items-center justify-center overflow-hidden bg-white">
+      <div className="w-full flex justify-center items-center pb-6"> {/* Reduced padding from pb-8 to pb-6 */}
+        <div className="text-center">
+          <div className="font-bold text-4xl md:text-7xl text-gray-900 mb-4">
+            Testing
+          </div>
+          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto px-4">
+            We tested our Sensor Nodes, Hubs, Transmitter and Recievers in real laboratories and farm fields. 
+          </p>
+        </div>
+      </div>
       <style>{`
         @keyframes marquee {
           from { transform: translateX(0); }
-          to { transform: translateX(calc(-100% - 1rem)); }
-        }
-      `}</style>
+          to { transform: translateX(calc(-100% - 0.5rem)); } /* Reduced gap from 1rem to 0.5rem */
+          }
+          `}</style>
 
-      <Marquee className="[--duration:20s] mb-4">
+      <Marquee className="[--duration:20s] mb-2"> {/* Reduced margin from mb-4 to mb-2 */}
         {firstRow.map((item, index) => {
           if (item.endsWith(".mp4")) {
             return <VideoCard key={`first-${index}`} vid={item} />;
@@ -148,7 +160,7 @@ export function ProductVideos() {
         })}
       </Marquee>
 
-      <Marquee reverse className="[--duration:25s] mb-4">
+      <Marquee reverse className="[--duration:25s] mb-2"> {/* Reduced margin from mb-4 to mb-2 */}
         {secondRow.map((item, index) => {
           if (item.endsWith(".mp4")) {
             return <VideoCard key={`second-${index}`} vid={item} />;
@@ -167,14 +179,9 @@ export function ProductVideos() {
           }
         })}
       </Marquee>
-
-      {/* Left gradient fade */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent z-10"></div>
-
-      {/* Right gradient fade */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black to-transparent z-10"></div>
     </div>
+        </section>
   );
 }
 
-export default ProductVideos;
+export default ProductVideos

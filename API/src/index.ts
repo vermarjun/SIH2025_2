@@ -2,28 +2,14 @@ import express, {Request, Response} from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import connectDB from "./util/database.util";
-import { createServer } from "http";
-import { Server } from "socket.io";
 
 // Import Routes
 import userRoutes from "./router/user.router"
-import projectRoutes from "./router/project.router"
-// import searchRoutes from "./router/searchBar.router"
-import templateRoutes from "./router/templates.router"
-import assetRoutes from "./router/asset.router"
-import trackRoutes from "./router/track.router"
-import editChatRoutes from "./router/editChat.router"
-import generateChatRoutes from "./router/generateChat.router"
-import timelineRoutes from "./router/timeline.router"
 
 // Config
 import { API_PREFIX, PORT } from "./config";
 
 const app = express();
-const httpServer = createServer(app);
-
-// Initialize Socket.IO with the HTTP server
-export const io = new Server(httpServer);
 
 // Middleware
 app.use(express.json());
@@ -41,24 +27,14 @@ app.get(`${API_PREFIX}/health`, (req: Request, res: Response): Response => {
 
 // API Routes
 app.use(`${API_PREFIX}/users`, userRoutes);
-app.use(`${API_PREFIX}/project`, projectRoutes);
-app.use(`${API_PREFIX}/template`, templateRoutes);
-// app.use(`${API_PREFIX}/search`, searchRoutes);
-app.use(`${API_PREFIX}/asset`, assetRoutes);
-app.use(`${API_PREFIX}/track`, trackRoutes);
-app.use(`${API_PREFIX}/editchat`, editChatRoutes);
-app.use(`${API_PREFIX}/generatechat`, generateChatRoutes);
-app.use(`${API_PREFIX}/timeline`, timelineRoutes);
 
-// Start the server
-httpServer.listen(PORT, async () => {
+app.listen(PORT, async ()=>{
     try {
         await connectDB();
         console.log(`Server running on port ${PORT}`);
-        console.log(`Socket.IO server is ready for connections`);
     } catch (error) {
         console.error('Failed to connect to database:', error);
     }
-});
+})
 
 
